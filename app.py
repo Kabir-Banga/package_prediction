@@ -13,8 +13,10 @@ st.set_page_config(
 )
 
 st.title("🎓 Campus Placement Salary Predictor")
-st.markdown("Predict expected placement salary based on academic and skill profile.")
-
+st.markdown("""
+Predict expected placement salary packages using academic performance,
+internships, technical skills, and specialization.
+""")
 # -------------------------
 # Academic Profile
 # -------------------------
@@ -132,6 +134,15 @@ if st.button("Predict Salary Package"):
 
     prediction = model.predict(data)[0]
 
+    if prediction < 8:
+        category = "Low Package"
+    elif prediction < 15:
+        category = "Medium Package"
+    else:
+        category = "High Package"
+
+    st.info(f"Package Category: {category}")
+
     st.success(
         f"🎉 Predicted Salary Package: ₹{prediction:.2f} LPA"
     )
@@ -140,3 +151,6 @@ if st.button("Predict Salary Package"):
         "Expected Package",
         f"{prediction:.2f} LPA"
     )
+
+    st.markdown("---")
+    st.caption("Built by Kabir Banga | Machine Learning Project")
