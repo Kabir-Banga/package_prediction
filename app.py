@@ -2,15 +2,19 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-# Load model and columns
-model = joblib.load("salary_model.pkl")
-feature_columns = joblib.load("feature_columns.pkl")
-
 st.set_page_config(
     page_title="Campus Placement Salary Predictor",
     page_icon="🎓",
     layout="wide"
 )
+
+# Load model and columns
+model = joblib.load("salary_model.pkl")
+feature_columns = joblib.load("feature_columns.pkl")
+
+st.sidebar.success("Model: Linear Regression")
+st.sidebar.info("Dataset: 20,000 Student Records")
+
 
 st.title("🎓 Campus Placement Salary Predictor")
 st.markdown("""
@@ -152,5 +156,5 @@ if st.button("Predict Salary Package"):
         f"{prediction:.2f} LPA"
     )
 
-    st.markdown("---")
-    st.caption("Built by Kabir Banga | Machine Learning Project")
+st.markdown("---")
+st.caption("Built by Kabir Banga | Machine Learning Project")
