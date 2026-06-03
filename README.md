@@ -70,3 +70,7 @@ The project is deployed as an interactive Streamlit application where users can 
 ## Author
 
 Kabir Banga
+
+## Project link
+
+https://packageprediction-5d7cpp2kkspxqpsfp3x7ag.streamlit.app/
